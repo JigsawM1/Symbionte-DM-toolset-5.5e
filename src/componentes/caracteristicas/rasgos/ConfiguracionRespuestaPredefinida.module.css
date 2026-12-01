@@ -75,9 +75,51 @@
   user-select: none;
 }
 
-.opcionCheck input {
-  accent-color: var(--pj-acento-primario-solido);
+.opcionCheck input,
+.checkExtra input {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex-shrink: 0;
+  background: var(--pj-fondo-hundido);
+  border: 1.5px solid var(--pj-borde-fuerte);
+  border-radius: 4px;
+  box-shadow: var(--pj-sombra-hundida);
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.opcionCheck input:checked,
+.checkExtra input:checked {
+  background-color: var(--pj-acento-primario-solido);
+  border-color: var(--pj-borde-acento-luminoso);
+  box-shadow: 0 0 6px rgba(var(--pj-rgb-primario), 0.4);
+}
+
+.opcionCheck input:checked::after,
+.checkExtra input:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--pj-texto-sobre-acento);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.opcionCheck input:focus-visible,
+.checkExtra input:focus-visible {
+  outline: 2px solid var(--pj-borde-acento-fuerte);
+  outline-offset: 2px;
+}
+
+.opcionCheckBloqueada input {
+  cursor: not-allowed;
 }
 
 .opcionCheckActiva {
@@ -104,10 +146,5 @@
   gap: 6px;
   font-size: var(--pj-fuente-cuerpo);
   color: var(--pj-texto-secundario);
-  cursor: pointer;
-}
-
-.checkExtra input {
-  accent-color: var(--pj-acento-primario-solido);
   cursor: pointer;
 }

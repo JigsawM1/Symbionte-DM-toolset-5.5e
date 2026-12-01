@@ -61,7 +61,6 @@
       "descripcion": "Puedes recurrir a tus palabras, música o danza para inspirar de forma sobrenatural a los demás. Esta inspiración se representa con tu dado de Inspiración bárdica, que es un d6.\n\n***Utilizar la Inspiración bárdica.*** Como acción adicional, puedes inspirar a otra criatura que esté a 60 pies o menos de ti y que te pueda ver u oír. Esa criatura obtiene uno de tus dados de Inspiración bárdica. Cada criatura no puede tener más de un dado de Inspiración bárdica.\n\nUna sola vez durante la siguiente hora, cuando la criatura falle una prueba con d20, podrá tirar el dado de Inspiración bárdica y sumar el resultado al d20, lo que podría hacerle superar la prueba. Un dado de Inspiración bárdica se gasta al tirarlo.\n\n***Número de usos.*** Puedes conceder un dado de Inspiración bárdica una cantidad de veces igual a tu modificador por Carisma (mínimo una vez) y recuperas todos sus usos tras finalizar un descanso largo.\n\n***A niveles superiores.*** Tu dado de Inspiración bárdica cambia cuando alcanzas ciertos niveles de bardo. El dado se convierte en un d8 en el nivel 5, un d10 en el nivel 10 y un d12 en el nivel 15.",
       "tipoAccion": "accion_adicional",
       "tieneUsosLimitados": true,
-      "formulaUsos": "modificador de carisma (minimo 1)",
       "recuperacion": "descanso_largo",
       "formulaDados": "1d6",
       "escaladoFormulaDados": [
@@ -510,6 +509,10 @@
               "Ilusionismo",
               "Ilusión"
             ]
+          },
+          "salvacionObjetivo": {
+            "caracteristica": "sabiduria",
+            "aptitud": "carisma"
           }
         },
         {
@@ -566,7 +569,11 @@
           "duracionEfectoAlActivar": 10,
           "desactivarConCondiciones": [
             "Incapacitado"
-          ]
+          ],
+          "salvacionObjetivo": {
+            "caracteristica": "carisma",
+            "aptitud": "carisma"
+          }
         }
       ],
       "progresionConjuros": [

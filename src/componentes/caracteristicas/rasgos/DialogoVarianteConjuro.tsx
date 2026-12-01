@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { DialogoModal } from "@/componentes/comunes/DialogoModal";
 import { confirmarOpcionDialogo } from "./elegirVarianteConjuro";
-import { Sparkles, X } from "lucide-react";
+import { Bookmark, Check, Info, Sparkles, X } from "lucide-react";
 import estilos from "./DialogoRasgo.module.css";
 
 export interface OpcionesDialogoLanzamiento {
@@ -31,15 +31,36 @@ export function DialogoVariante({ nombre, etiqueta, descripcion, opciones, recor
         aria-label={o.texto} onClick={() => seleccionar(o.id)}><strong>{o.texto}</strong>{o.detalle && <span>{o.detalle}</span>}</button>)}</div>
       {recordar && (
         <div className={estilos.bloqueRecordar}>
-          <label className={estilos.labelRecordar}>
+          <label className={`${estilos.tarjetaRecordar} ${marcado ? estilos.tarjetaRecordarActiva : ""}`}>
             <input
               type="checkbox"
+              className={estilos.checkboxOculto}
               checked={marcado}
               onChange={e => setMarcado(e.target.checked)}
             />
-            <span>Recordar mi elección para este rasgo</span>
+            <span className={estilos.indicadorCheck} aria-hidden="true">
+              {marcado && <Check size={12} strokeWidth={3} />}
+            </span>
+            <span className={estilos.iconoRecordar} aria-hidden="true">
+              <Bookmark size={14} />
+            </span>
+            <span className={estilos.contenidoRecordar}>
+              <span className={estilos.cabeceraRecordar}>
+                <span className={estilos.tituloRecordar}>Recordar mi elección para este rasgo</span>
+                {marcado && <span className={estilos.badgeRecordarActivo}>Fijado</span>}
+              </span>
+              {recordar.aviso ? (
+                <span className={estilos.avisoRecordar}>
+                  <Info size={12} aria-hidden="true" />
+                  <span>{recordar.aviso}</span>
+                </span>
+              ) : (
+                <span className={estilos.subtituloRecordar}>
+                  Se aplicará automáticamente en próximas tiradas.
+                </span>
+              )}
+            </span>
           </label>
-          {recordar.aviso && <small className={estilos.avisoRecordar}>{recordar.aviso}</small>}
         </div>
       )}
     </div>

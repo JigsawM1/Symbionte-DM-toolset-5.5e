@@ -1,5 +1,15 @@
 # agente.md — Aprendizaje Autónomo del Simbionte DM
 
+## [2026-11-25] Consumo completo del builder: Bardo
+
+- **Contexto:** Auditoría integral de consumo del builder sobre [bardo.json](src/datos/clases/bardo.json) (18 rasgos base 1-20 y 16 rasgos de *Colegio de la Danza*, *Colegio del Glamour*, *Colegio del Conocimiento* y *Colegio del Valor*), evaluando el patrón óptimo (`preguntarAlAtacar`, `resolucionAsistida.integrarEnDanoDeArma`, `eleccionEfectoEnTirada`) y la guardia de cobertura ([bardo.md](docs/auditoria-builder/bardo.md)).
+- **Decisiones:**
+  - Retirado el campo muerto `formulaUsos` de *Inspiración bárdica* (su cálculo depende de `escaladoUsos` por modificador de Carisma).
+  - Añadido `salvacionObjetivo` en *Magia cautivadora* (`sabiduria`/`carisma`) y *Majestad inquebrantable* (`carisma`/`carisma`) para exponer la CD calculada en `ControlesRecursosDeclarativos`.
+  - Confirmado que *Juego de pies deslumbrante* (*Daño bárdico* vía `ataque_desarmado` con `dados_padre`), *Manto de inspiración* (`multiplicadorResultadoManual: 2`), *Habilidad inigualable* (`gastoSegunResultado`) y *Juego de pies en tándem* (`iniciativaOpcional`) ya usan sus consumidores óptimos; 16 mecánicas sobre terceros o sin tipo de efecto quedan documentadas en `RESOLUCION_EN_MESA` y 2 nombres marcadores de nivel (3 entradas) en `RASGOS_NARRATIVOS` dentro de [verificacionBuilderBardo.test.ts](src/servicios/verificacionBuilderBardo.test.ts).
+- **Lecciones:** `EsquemaMecanicasRasgo` contiene capacidades reales con consumidor verificado fuera de `EsquemaCamposConstructor` (p. ej. `ampliacionListaConjuros`, `iniciativaOpcional`, `gastoSegunResultado`, `lanzamientoConActivacion`, `trasLanzarConjuro`, `recuperarUsosConEspacio`), por lo que conviene considerarlas en la guardia de cobertura al auditar otras clases lanzadoras.
+- **Validación:** [verificacionBuilderBardo.test.ts](src/servicios/verificacionBuilderBardo.test.ts) (23 pruebas), 10 suites focales (247 pruebas), `tsc --noEmit`, `eslint src --max-warnings=0` y `pnpm run ci` (220 suites / 2.985 pruebas + 5 de simulación + `verificar-limite-lineas` sobre 586 archivos + `vite build` con 2.289 módulos) en verde. `pnpm run test:bardo-ui` quedó bloqueado por el sandbox de Windows al iniciar Chromium (`Code: 2147483651`) y requiere ejecución fuera del sandbox.
+
 ## [2026-11-25] Respuestas predefinidas en consultas de rasgos y resolución asistida
 
 - **Contexto**: reducir la fricción y los diálogos repetidos en ataques, daño, conjuros, salvaciones, iniciativa y el modal `Resolver capacidad` permitiendo al jugador definir respuestas predefinidas por rasgo (diseño acordado en sesión `/grill-me`).
